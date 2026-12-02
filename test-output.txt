@@ -1,40 +1,40 @@
 Test run for D:\a\mini-project-oop\mini-project-oop\ZooShop.Tests\bin\Release\net8.0\ZooShop.Tests.dll (.NETCoreApp,Version=v8.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.34)
-[xUnit.net 00:00:00.23]   Discovering: ZooShop.Tests
-[xUnit.net 00:00:00.39]   Discovered:  ZooShop.Tests
-[xUnit.net 00:00:00.40]   Starting:    ZooShop.Tests
-  Passed ZooShop.Tests.CustomerTests.ValidPhone_Accepted(phone: "0671234567") [7 ms]
-  Passed ZooShop.Tests.CustomerTests.ValidPhone_Accepted(phone: "+380671234567") [< 1 ms]
-  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "067-123-45-67") [< 1 ms]
-  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "12345") [< 1 ms]
-  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "") [< 1 ms]
-  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "+38067123456") [< 1 ms]
-  Passed ZooShop.Tests.CustomerTests.TooShortName_Throws [< 1 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.Buy_RaisesEvent [152 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.GetSpecies_DistinctSorted [13 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.Buy_AlreadySold_Throws [10 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.GetCatalog_FilterBySpecies_SortByPrice [5 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.GetCatalog_OnlyAvailable_HidesSold [10 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.Buy_UnknownId_Throws [3 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.Search_Overloads [6 ms]
-  Passed ZooShop.Tests.ZooShopManagerTests.Buy_Available_CreatesPurchaseAndMarksSold [25 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.MissingFile_EmptyList [1 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.SaveAndLoad_KeepsTypesAndSoldState [10 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.InvalidDataInFile_ThrowsStorageException [3 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.Add_AssignsNextId [4 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.Update_UnknownId_Throws [1 ms]
-  Passed ZooShop.Tests.JsonRepositoryTests.CorruptedFile_ThrowsStorageException [3 ms]
+[xUnit.net 00:00:00.26]   Discovering: ZooShop.Tests
+[xUnit.net 00:00:00.43]   Discovered:  ZooShop.Tests
+[xUnit.net 00:00:00.44]   Starting:    ZooShop.Tests
+  Passed ZooShop.Tests.ZooShopManagerTests.Buy_RaisesEvent [186 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.GetSpecies_DistinctSorted [14 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.Buy_AlreadySold_Throws [7 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.GetCatalog_FilterBySpecies_SortByPrice [4 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.GetCatalog_OnlyAvailable_HidesSold [7 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.Buy_UnknownId_Throws [2 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.Search_Overloads [4 ms]
+  Passed ZooShop.Tests.ZooShopManagerTests.Buy_Available_CreatesPurchaseAndMarksSold [18 ms]
   Passed ZooShop.Tests.AnimalTests.Constructor_NotPositivePrice_Throws(price: -100) [< 1 ms]
   Passed ZooShop.Tests.AnimalTests.Constructor_NotPositivePrice_Throws(price: 0) [< 1 ms]
   Passed ZooShop.Tests.AnimalTests.Constructor_EmptyName_Throws [< 1 ms]
   Passed ZooShop.Tests.AnimalTests.Constructor_NegativeAge_Throws [< 1 ms]
   Passed ZooShop.Tests.AnimalTests.MarkAsSold_Twice_Throws [< 1 ms]
   Passed ZooShop.Tests.AnimalTests.Constructor_ValidData_CreatesAnimal [< 1 ms]
-[xUnit.net 00:00:00.72]   Finished:    ZooShop.Tests
   Passed ZooShop.Tests.AnimalTests.Polymorphism_SameMethod_DifferentResult [< 1 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.MissingFile_EmptyList [1 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.SaveAndLoad_KeepsTypesAndSoldState [12 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.InvalidDataInFile_ThrowsStorageException [3 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.Add_AssignsNextId [3 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.Update_UnknownId_Throws [1 ms]
+  Passed ZooShop.Tests.JsonRepositoryTests.CorruptedFile_ThrowsStorageException [2 ms]
+  Passed ZooShop.Tests.CustomerTests.ValidPhone_Accepted(phone: "0671234567") [< 1 ms]
+  Passed ZooShop.Tests.CustomerTests.ValidPhone_Accepted(phone: "+380671234567") [< 1 ms]
+  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "067-123-45-67") [< 1 ms]
+  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "12345") [< 1 ms]
+  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "") [< 1 ms]
+  Passed ZooShop.Tests.CustomerTests.InvalidPhone_Throws(phone: "+38067123456") [< 1 ms]
+[xUnit.net 00:00:00.79]   Finished:    ZooShop.Tests
+  Passed ZooShop.Tests.CustomerTests.TooShortName_Throws [< 1 ms]
 
 Test Run Successful.
 Total tests: 28
      Passed: 28
- Total time: 3.2879 Seconds
+ Total time: 3.5822 Seconds
