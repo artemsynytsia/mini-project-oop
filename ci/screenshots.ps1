@@ -108,7 +108,7 @@ Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { [Nat
 
 # 0. Вікно консолі з результатами тестів
 $repo = $PWD.Path
-$t = Start-Process cmd -ArgumentList '/k', "title ZooShop tests && cd /d `"$repo`" && dotnet test ZooShop.Tests\ZooShop.Tests.csproj -c Release --no-build" -PassThru
+$t = Start-Process cmd -ArgumentList '/k', "title ZooShop tests && cd /d `"$repo`" && dotnet test ZooShop.Tests\ZooShop.Tests.csproj -c Release --no-build --logger console;verbosity=normal" -PassThru
 Start-Sleep -Seconds 45
 Shot '00_tests_console' $null
 Get-Process | Where-Object { $_.MainWindowTitle -like '*ZooShop tests*' } | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
