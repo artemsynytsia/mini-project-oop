@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Windows Forms потрібен лише для іконки в треї (NotifyIcon) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ZooShop</AssemblyName>
+    <RootNamespace>ZooShop.UI</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Підключення власної бібліотеки класів ZooShop.Core.dll -->
+    <ProjectReference Include="..\ZooShop.Core\ZooShop.Core.csproj" />
+  </ItemGroup>
+
+</Project>

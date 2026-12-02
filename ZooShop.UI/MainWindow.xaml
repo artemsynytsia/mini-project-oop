@@ -1,0 +1,99 @@
+<Window x:Class="ZooShop.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Зоомагазин «Лапка»" Height="600" Width="1050" MinHeight="460" MinWidth="820"
+        WindowStartupLocation="CenterScreen" FontSize="14"
+        StateChanged="Window_StateChanged" Closing="Window_Closing">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" FontSize="14">
+            <MenuItem Header="Програма">
+                <MenuItem Header="Згорнути в трей" Click="MenuToTray_Click" />
+                <MenuItem Header="Відкрити журнал" Click="MenuOpenLog_Click" />
+                <Separator />
+                <MenuItem Header="Вихід" Click="MenuExit_Click" />
+            </MenuItem>
+        </Menu>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="StatusText" Text="Оберіть тварину та натисніть «Купити»." />
+        </StatusBar>
+
+        <TabControl Margin="6">
+            <!-- ========== Каталог ========== -->
+            <TabItem Header="Каталог тварин">
+                <Grid Margin="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="320" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Пошук і фільтри -->
+                    <WrapPanel Grid.ColumnSpan="2">
+                        <TextBlock Text="Пошук:" Margin="4" VerticalAlignment="Center" />
+                        <TextBox x:Name="SearchBox" Width="170" ToolTip="Кличка або порода"
+                                 TextChanged="Filter_Changed" />
+                        <TextBlock Text="Вид:" Margin="12,4,4,4" VerticalAlignment="Center" />
+                        <ComboBox x:Name="SpeciesBox" Width="110" SelectionChanged="Filter_Changed" />
+                        <TextBlock Text="Сортування:" Margin="12,4,4,4" VerticalAlignment="Center" />
+                        <ComboBox x:Name="SortBox" Width="170" SelectionChanged="Filter_Changed">
+                            <ComboBoxItem Content="За номером" />
+                            <ComboBoxItem Content="Спочатку дешевші" />
+                            <ComboBoxItem Content="Спочатку дорожчі" />
+                        </ComboBox>
+                        <CheckBox x:Name="OnlyAvailableBox" Content="Лише в наявності" IsChecked="True"
+                                  Margin="12,4" VerticalAlignment="Center" Click="Filter_Changed" />
+                    </WrapPanel>
+
+                    <!-- Таблиця тварин -->
+                    <DataGrid x:Name="AnimalsGrid" Grid.Row="1" SelectionChanged="AnimalsGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="45" />
+                            <DataGridTextColumn Header="Кличка" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="Вид" Binding="{Binding Species}" Width="90" />
+                            <DataGridTextColumn Header="Порода" Binding="{Binding Breed}" Width="*" />
+                            <DataGridTextColumn Header="Вік, міс." Binding="{Binding AgeMonths}" Width="80" />
+                            <DataGridTextColumn Header="Ціна, грн" Binding="{Binding Price, StringFormat=0.00}" Width="95" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="105" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Картка обраної тварини -->
+                    <Border Grid.Row="1" Grid.Column="1" Margin="4" Padding="10" CornerRadius="6"
+                            BorderBrush="{StaticResource AccentBrush}" BorderThickness="1">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Про тварину" FontSize="18" FontWeight="Bold"
+                                       Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8" />
+                            <Button x:Name="BuyButton" DockPanel.Dock="Bottom" Content="Купити" Height="42"
+                                    Style="{StaticResource AccentButton}" IsEnabled="False" Click="Buy_Click" />
+                            <TextBlock x:Name="DetailsText" Text="Оберіть тварину у списку."
+                                       TextWrapping="Wrap" LineHeight="22" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ========== Покупки ========== -->
+            <TabItem Header="Мої покупки">
+                <DockPanel Margin="4">
+                    <TextBlock x:Name="TotalText" DockPanel.Dock="Bottom" FontWeight="SemiBold" Margin="6" />
+                    <DataGrid x:Name="PurchasesGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="45" />
+                            <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat='dd.MM.yyyy HH:mm'}" Width="140" />
+                            <DataGridTextColumn Header="Вид" Binding="{Binding Species}" Width="90" />
+                            <DataGridTextColumn Header="Кличка" Binding="{Binding AnimalName}" Width="*" />
+                            <DataGridTextColumn Header="Ціна, грн" Binding="{Binding Price, StringFormat=0.00}" Width="95" />
+                            <DataGridTextColumn Header="Покупець" Binding="{Binding CustomerName}" Width="*" />
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding CustomerPhone}" Width="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

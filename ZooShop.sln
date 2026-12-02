@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooShop.UI", "ZooShop.UI\ZooShop.UI.csproj", "{34A4F8B1-778B-4CA6-A142-22F849502885}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooShop.Core", "ZooShop.Core\ZooShop.Core.csproj", "{2C8588C3-6312-45C8-A8E1-99854C8A0C11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZooShop.Tests", "ZooShop.Tests\ZooShop.Tests.csproj", "{8F0858C5-8FC3-4B06-AC5D-1FDC0BFC870F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{34A4F8B1-778B-4CA6-A142-22F849502885}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34A4F8B1-778B-4CA6-A142-22F849502885}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34A4F8B1-778B-4CA6-A142-22F849502885}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34A4F8B1-778B-4CA6-A142-22F849502885}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C8588C3-6312-45C8-A8E1-99854C8A0C11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C8588C3-6312-45C8-A8E1-99854C8A0C11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C8588C3-6312-45C8-A8E1-99854C8A0C11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C8588C3-6312-45C8-A8E1-99854C8A0C11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F0858C5-8FC3-4B06-AC5D-1FDC0BFC870F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F0858C5-8FC3-4B06-AC5D-1FDC0BFC870F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F0858C5-8FC3-4B06-AC5D-1FDC0BFC870F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F0858C5-8FC3-4B06-AC5D-1FDC0BFC870F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
