@@ -11,6 +11,12 @@ public static class Native {
     [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, IntPtr e);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+    public static void RightClick(int x, int y) {
+        SetCursorPos(x, y);
+        mouse_event(0x0008, 0, 0, 0, IntPtr.Zero);
+        mouse_event(0x0010, 0, 0, 0, IntPtr.Zero);
+    }
     public static void Click(int x, int y) {
         SetCursorPos(x, y);
         mouse_event(0x0002, 0, 0, 0, IntPtr.Zero);
@@ -97,15 +103,23 @@ function WindowByTitle([string]$title, [int]$timeoutSec = 30) {
     throw "Window '$title' not found"
 }
 
+# Згорнути вікна раннера, щоб не заважали
+Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
+
+# 0. Вікно консолі з результатами тестів
+$repo = $PWD.Path
+$t = Start-Process cmd -ArgumentList '/k', "title ZooShop tests && cd /d `"$repo`" && dotnet test ZooShop.Tests\ZooShop.Tests.csproj -c Release --no-build" -PassThru
+Start-Sleep -Seconds 45
+Shot '00_tests_console' $null
+Get-Process | Where-Object { $_.MainWindowTitle -like '*ZooShop tests*' } | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
+Get-Process WindowsTerminal -ErrorAction SilentlyContinue | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
+Start-Sleep -Seconds 1
+
 # ---------- запуск програми ----------
 $exe = Resolve-Path 'ZooShop.UI/bin/Release/net8.0-windows/ZooShop.exe'
 $proc = Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -PassThru
-$main = WindowByTitle 'Зоомагазин «Лапка»'
+$main = WindowByTitle 'Зоомагазин ZooShop'
 [Native]::SetForegroundWindow([IntPtr]$main.Current.NativeWindowHandle) | Out-Null
-try {
-    $wp = $main.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern)
-    $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Maximized)
-} catch { }
 Start-Sleep -Seconds 2
 
 # 1. Каталог з обраною твариною
@@ -127,7 +141,7 @@ Shot '02_buy_error' $buy
 SetText (Find $buy 'PhoneBox') '+380671234567'
 ClickEl (FindByName $buy 'Підтвердити покупку')
 Start-Sleep -Seconds 2
-Shot '03_after_purchase_fullscreen' $null
+Shot '03_after_purchase' $main
 
 # 4. Вкладка «Мої покупки»
 ClickEl (FindByName $main 'Мої покупки')
@@ -144,6 +158,24 @@ SetText (Find $main 'SearchBox') ''
 $wp = $main.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern)
 $wp.SetWindowVisualState([System.Windows.Automation.WindowVisualState]::Minimized)
 Start-Sleep -Seconds 2
+# Іконка в треї: шукаємо її (за потреби відкриваємо приховані значки) і відкриваємо контекстне меню
+try {
+    $iconCond = New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'Зоомагазин ZooShop')
+    $icon = $null
+    foreach ($attempt in 1..2) {
+        $all = $AE::RootElement.FindAll($TS::Descendants, $iconCond)
+        foreach ($e in $all) { if ($e.Current.ControlType -ne [System.Windows.Automation.ControlType]::Window) { $icon = $e } }
+        if ($icon) { break }
+        $chevCond = New-Object System.Windows.Automation.PropertyCondition($AE::NameProperty, 'Show Hidden Icons')
+        $chev = $AE::RootElement.FindFirst($TS::Descendants, $chevCond)
+        if ($chev) { ClickEl $chev; Start-Sleep -Seconds 1 }
+    }
+    if ($icon) {
+        $r = $icon.Current.BoundingRectangle
+        [Native]::RightClick([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2))
+        Start-Sleep -Seconds 1
+    } else { Write-Host 'Tray icon not found' }
+} catch { Write-Host "Tray step: $_" }
 Shot '06_tray_fullscreen' $null
 
 # Журнал і дані

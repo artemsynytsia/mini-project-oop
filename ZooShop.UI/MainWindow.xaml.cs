@@ -164,7 +164,7 @@ public partial class MainWindow : Window
         var icon = new System.Windows.Forms.NotifyIcon
         {
             Icon = System.Drawing.SystemIcons.Application,
-            Text = "Зоомагазин «Лапка»",
+            Text = "Зоомагазин ZooShop",
             ContextMenuStrip = menu,
             Visible = true
         };
