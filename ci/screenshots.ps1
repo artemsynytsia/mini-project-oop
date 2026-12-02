@@ -106,14 +106,6 @@ function WindowByTitle([string]$title, [int]$timeoutSec = 30) {
 # Згорнути вікна раннера, щоб не заважали
 Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
 
-# 0. Вікно консолі з результатами тестів
-$repo = $PWD.Path
-$t = Start-Process cmd -ArgumentList '/k', "title ZooShop tests && cd /d `"$repo`" && dotnet test ZooShop.Tests\ZooShop.Tests.csproj -c Release --no-build --logger console;verbosity=normal" -PassThru
-Start-Sleep -Seconds 45
-Shot '00_tests_console' $null
-Get-Process | Where-Object { $_.MainWindowTitle -like '*ZooShop tests*' } | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
-Get-Process WindowsTerminal -ErrorAction SilentlyContinue | ForEach-Object { [Native]::ShowWindow($_.MainWindowHandle, 6) | Out-Null }
-Start-Sleep -Seconds 1
 
 # ---------- запуск програми ----------
 $exe = Resolve-Path 'ZooShop.UI/bin/Release/net8.0-windows/ZooShop.exe'
@@ -178,9 +170,51 @@ try {
 } catch { Write-Host "Tray step: $_" }
 Shot '06_tray_fullscreen' $null
 
-# Журнал і дані
-Copy-Item (Join-Path (Split-Path $exe) 'logs/zooshop.log') $out -ErrorAction SilentlyContinue
-Copy-Item (Join-Path (Split-Path $exe) 'data/*.json') $out -ErrorAction SilentlyContinue
-
+# Журнал і дані після першого сеансу
+$appDir = Split-Path $exe
+Copy-Item (Join-Path $appDir 'data/*.json') $out -ErrorAction SilentlyContinue
 Stop-Process -Id $proc.Id -Force
+Start-Sleep -Seconds 2
+
+function SelectCombo($combo, [string]$itemName) {
+    $ec = $combo.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+    $ec.Expand(); Start-Sleep -Milliseconds 600
+    $item = FindByName $combo $itemName
+    $item.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Milliseconds 400
+    try { $ec.Collapse() } catch { }
+    Start-Sleep -Milliseconds 600
+}
+
+# 7. Перезапуск: дані збереглися
+$proc = Start-Process -FilePath $exe -WorkingDirectory $appDir -PassThru
+$main = WindowByTitle 'Зоомагазин ZooShop'
+Start-Sleep -Seconds 2
+ClickEl (FindByName $main 'Мої покупки')
+Shot '07_restart_purchases' $main
+ClickEl (FindByName $main 'Каталог тварин')
+
+# 8. Фільтр за видом і сортування
+try {
+    SelectCombo (Find $main 'SpeciesBox') 'Папуга'
+    SelectCombo (Find $main 'SortBox') 'Спочатку дешевші'
+    Shot '08_filter_sort' $main
+} catch { Write-Host "Filter step: $_" }
+Stop-Process -Id $proc.Id -Force
+Start-Sleep -Seconds 2
+
+# 9. Пошкоджений файл даних
+Set-Content -Path (Join-Path $appDir 'data/animals.json') -Value '{ це не JSON' -Encoding UTF8
+$proc = Start-Process -FilePath $exe -WorkingDirectory $appDir -PassThru
+try {
+    $err = WindowByTitle 'Помилка даних' 20
+    Shot '09_corrupted_file' $err
+    ClickEl (FindByName $err 'OK')
+    $main = WindowByTitle 'Зоомагазин ZooShop'
+    Start-Sleep -Seconds 2
+    Shot '10_after_recovery' $main
+} catch { Write-Host "Corrupted step: $_" }
+Get-ChildItem (Join-Path $appDir 'data') | Select-Object Name, Length | Format-Table | Out-String | Set-Content (Join-Path $out 'data_files_after_recovery.txt')
+Copy-Item (Join-Path $appDir 'logs/zooshop.log') $out -ErrorAction SilentlyContinue
+Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
 Write-Host 'Done'
