@@ -1,0 +1,80 @@
+[
+  {
+    "$type": "cat",
+    "Id": 1,
+    "Name": "Мурчик",
+    "Breed": "Британська",
+    "AgeMonths": 3,
+    "Price": 1500,
+    "IsSold": false
+  },
+  {
+    "$type": "cat",
+    "Id": 2,
+    "Name": "Сніжка",
+    "Breed": "Шотландська висловуха",
+    "AgeMonths": 4,
+    "Price": 2200,
+    "IsSold": false
+  },
+  {
+    "$type": "dog",
+    "Size": "Великий",
+    "Id": 3,
+    "Name": "Рекс",
+    "Breed": "Лабрадор",
+    "AgeMonths": 2,
+    "Price": 4500,
+    "IsSold": true
+  },
+  {
+    "$type": "dog",
+    "Size": "Малий",
+    "Id": 4,
+    "Name": "Бусинка",
+    "Breed": "Чихуахуа",
+    "AgeMonths": 3,
+    "Price": 3800,
+    "IsSold": false
+  },
+  {
+    "$type": "parrot",
+    "CanTalk": true,
+    "Id": 5,
+    "Name": "Кеша",
+    "Breed": "Хвилястий",
+    "AgeMonths": 6,
+    "Price": 900,
+    "IsSold": false
+  },
+  {
+    "$type": "parrot",
+    "CanTalk": false,
+    "Id": 6,
+    "Name": "Ара",
+    "Breed": "Корела",
+    "AgeMonths": 8,
+    "Price": 1300,
+    "IsSold": false
+  },
+  {
+    "$type": "fish",
+    "AquariumLiters": 60,
+    "Id": 7,
+    "Name": "Немо",
+    "Breed": "Клоун",
+    "AgeMonths": 4,
+    "Price": 350,
+    "IsSold": false
+  },
+  {
+    "$type": "fish",
+    "AquariumLiters": 40,
+    "Id": 8,
+    "Name": "Золотко",
+    "Breed": "Золота рибка",
+    "AgeMonths": 5,
+    "Price": 120,
+    "IsSold": false
+  }
+]

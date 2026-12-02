@@ -1,0 +1,12 @@
+[
+  {
+    "Id": 1,
+    "AnimalId": 3,
+    "AnimalName": "Рекс",
+    "Species": "Собака",
+    "Price": 4500,
+    "CustomerName": "Синиця Артем",
+    "CustomerPhone": "+380671234567",
+    "Date": "2026-12-02T07:56:14.6574986+00:00"
+  }
+]
